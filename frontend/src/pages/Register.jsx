@@ -3,6 +3,7 @@
 import './Register.css'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { endpoints } from '../api/apiConfig'
 
 function Register() {
   const [fullName, setFullName] = useState('')
@@ -41,9 +42,29 @@ function Register() {
       return
     }
 
-    try {
-      setSuccess('Account created successfully!')
+      try {
+      const res = await fetch(endpoints.register, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          password,
+        }),
+      })
 
+      const data = await res.json().catch(() => ({}))
+
+      if (!res.ok) {
+        setError(data.message || data.error || 'Registration failed. Please try again.')
+        return
+      }
+
+      if (data.token) {
+        localStorage.setItem('token', data.token)
+      }
+
+      setSuccess('Account created successfully!')
       setFullName('')
       setEmail('')
       setPassword('')
@@ -52,7 +73,7 @@ function Register() {
       setTimeout(() => {
         navigate('/create-workspace')
       }, 500)
-    } catch (err) {
+      } catch (err) {
       setError('Cannot reach server. Please try again.')
       console.error(err)
     } finally {
