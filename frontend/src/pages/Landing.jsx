@@ -8,17 +8,19 @@ function Landing() {
       {/* ===== TOP NAV ===== */}
       <header className="landing-nav">
         <div className="landing-logo">
-          <div className="logo-icon">H</div>
+          <div className="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m12 2 10 5-10 5L2 7z" />
+              <path d="m2 12 10 5 10-5" />
+              <path d="m2 17 10 5 10-5" />
+            </svg>
+          </div>
           <span className="logo-text">Huddle</span>
         </div>
 
         <div className="landing-nav-actions">
-          <Link to="/login" className="nav-link-btn">
-            Log in
-          </Link>
-          <Link to="/register" className="btn-primary">
-            Get started
-          </Link>
+          <Link to="/login" className="lp-btn lp-btn-outline">Log In</Link>
+          <Link to="/register" className="lp-btn lp-btn-solid">Sign Up</Link>
         </div>
       </header>
 
@@ -26,38 +28,24 @@ function Landing() {
       <main className="landing-hero">
         {/* LEFT SIDE — Text */}
         <div className="landing-hero-text">
-          <div className="landing-badge">
-            <span className="badge-dot"></span>
-            Built for modern teams
-          </div>
-
           <h1 className="landing-headline">
             Teamwork,
             <br />
-            <span className="headline-gradient">without the clutter.</span>
+            without the
+            <br />
+            clutter.
           </h1>
 
           <p className="landing-subtext">
-            Huddle gives teams a focused place to organize
-            conversations, collaborate in channels, and stay in sync —
-            without the noise.
+            Huddle gives teams a simple place to organise conversations,
+            collaborate in channels, and stay connected.
           </p>
 
-          <div className="landing-stats">
-            <div className="stat-item">
-              <div className="stat-value">10x</div>
-              <div className="stat-label">Faster onboarding</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-value">100%</div>
-              <div className="stat-label">Focused teams</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-value">0</div>
-              <div className="stat-label">Endless notifications</div>
-            </div>
+          <div className="landing-cta">
+            <Link to="/login" className="lp-btn lp-btn-outline lp-btn-lg">Log In</Link>
+            <Link to="/register" className="lp-btn lp-btn-solid lp-btn-lg">Sign Up</Link>
           </div>
-        </div>
+        </div> 
 
         {/* RIGHT SIDE — Chat Mockup */}
         <div className="landing-hero-visual">
