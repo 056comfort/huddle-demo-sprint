@@ -75,6 +75,21 @@ export const register = async (
       },
     });
 
+    // DEV ONLY: skip the verification email (set SKIP_EMAIL_VERIFICATION=true in .env)
+    if (
+      process.env.SKIP_EMAIL_VERIFICATION === "true" &&
+      process.env.NODE_ENV !== "production"
+    ) {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: true },
+      });
+
+      return res.status(201).json({
+        message: "Account created. You can log in now.",
+      });
+    }
+
     const verificationLink =
       `${getFrontendUrl()}/verify-email?token=${verificationToken}`;
 
