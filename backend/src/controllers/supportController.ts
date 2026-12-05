@@ -4,8 +4,7 @@ import { AuthRequest } from "../middleware/authMiddleware";
 import {
   SupportTicketPriority,
   SupportTicketStatus,
-} from "../generated/client";
-
+} from "@prisma/client";
 // CREATE SUPPORT TICKET
 export const createSupportTicket = async (
   req: AuthRequest,
