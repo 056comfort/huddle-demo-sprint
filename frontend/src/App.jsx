@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import CreateWorkspace from "./pages/CreateWorkspace";
 import ForgotPassword from "./pages/ForgotPassword";
+import VerifyEmail from "./pages/VerifyEmail";
 
 // ===== PARTNER'S IMPORTS (CHANNELS) =====
 import ChannelInfoPage from "./pages/ChannelInfoPage.jsx";
@@ -45,6 +46,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/create-workspace" element={<CreateWorkspace />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
 
         {/* =========================
             WORKSPACE / CHANNELS

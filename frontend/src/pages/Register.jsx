@@ -4,6 +4,7 @@ import './Register.css'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { endpoints } from '../api/apiConfig'
+import HuddleLogo from '../components/HuddleLogo'
 
 function Register() {
   const [fullName, setFullName] = useState('')
@@ -70,10 +71,20 @@ function Register() {
       setPassword('')
       setConfirmPassword('')
 
+      setSuccess(
+        data.token
+          ? 'Account created successfully!'
+          : 'Account created! Check your email to verify it, then log in.'
+      )
+      setFullName('')
+      setEmail('')
+      setPassword('')
+      setConfirmPassword('')
+
       setTimeout(() => {
-        navigate('/create-workspace')
-      }, 500)
-      } catch (err) {
+        navigate(data.token ? '/create-workspace' : '/login')
+      }, data.token ? 500 : 3000)
+    } catch (err) {
       setError('Cannot reach server. Please try again.')
       console.error(err)
     } finally {
@@ -84,6 +95,10 @@ function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card">
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
+          <HuddleLogo />
+        </div>
+
         <div className="auth-header">
           <h2>Create your Huddle account</h2>
           <p>
