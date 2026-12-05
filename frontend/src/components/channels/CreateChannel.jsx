@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { endpoints, apiFetch } from "../../api/apiConfig";
+import HuddleLogo from "../HuddleLogo";
 
 function CreateChannel() {
   const [channelName, setChannelName] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const cleanName = channelName.trim();
@@ -18,34 +21,40 @@ function CreateChannel() {
     }
 
     setError("");
+    setLoading(true);
 
-    // Store the created channel temporarily on the frontend.
-    // The backend can replace this with database storage later.
-    const existingChannels = JSON.parse(
-      localStorage.getItem("huddle_channels") || "[]"
-    );
+    try {
+      const res = await apiFetch(endpoints.channels, {
+        method: "POST",
+        body: JSON.stringify({ name: cleanName }),
+      });
 
-    const channelExists = existingChannels.some(
-      (channel) => channel.toLowerCase() === cleanName.toLowerCase()
-    );
+      const data = await res.json().catch(() => ({}));
 
-    if (!channelExists) {
-      const updatedChannels = [...existingChannels, cleanName];
+      if (res.status === 401) {
+        navigate("/login");
+        return;
+      }
 
-      localStorage.setItem(
-        "huddle_channels",
-        JSON.stringify(updatedChannels)
-      );
+      if (!res.ok) {
+        setError(data.message || "Could not create the channel.");
+        return;
+      }
+
+      const channel = data.channel || data;
+      navigate(`/channel/${channel.id}`);
+    } catch (err) {
+      console.error(err);
+      setError("Cannot reach server. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    navigate(`/channel/${encodeURIComponent(cleanName)}`);
   };
 
   return (
     <section className="auth-card">
       <div className="brand">
-        <div className="brand-mark">H</div>
-        <span>Huddle</span>
+        <HuddleLogo />
       </div>
 
       <h1>Create a channel</h1>
@@ -67,12 +76,13 @@ function CreateChannel() {
           }}
           placeholder="e.g. design"
           autoComplete="off"
+          disabled={loading}
         />
 
         {error && <p className="form-error">{error}</p>}
 
-        <button type="submit" className="primary-button">
-          Create channel
+        <button type="submit" className="primary-button" disabled={loading}>
+          {loading ? "Creating..." : "Create channel"}
         </button>
       </form>
 

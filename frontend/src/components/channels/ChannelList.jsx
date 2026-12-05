@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { endpoints, apiFetch } from "../../api/apiConfig";
 
 const directMessages = [];
 
@@ -109,24 +110,28 @@ function PersonAvatar({ letter, status = "online" }) {
   );
 }
 
-function ChannelList({ activeChannel }) {
+function ChannelList({ activeChannel, activeChannelId }) {
   const [channels, setChannels] = useState([]);
 
   useEffect(() => {
-    const loadChannels = () => {
-      const savedChannels = JSON.parse(
-        localStorage.getItem("huddle_channels") || "[]"
-      );
+    let cancelled = false;
 
-      setChannels(savedChannels);
+    const loadChannels = async () => {
+      try {
+        const res = await apiFetch(endpoints.channels);
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        const list = Array.isArray(data) ? data : data.channels || [];
+        if (!cancelled) setChannels(list);
+      } catch (err) {
+        console.error("Could not load channels", err);
+      }
     };
 
     loadChannels();
 
-    window.addEventListener("storage", loadChannels);
-
     return () => {
-      window.removeEventListener("storage", loadChannels);
+      cancelled = true;
     };
   }, []);
 
@@ -153,14 +158,17 @@ function ChannelList({ activeChannel }) {
         <nav className="sidebar-channel-list">
           {channels.map((channel) => (
             <Link
-              key={channel}
-              to={`/channel/${encodeURIComponent(channel)}`}
+              key={channel.id}
+              to={`/channel/${channel.id}`}
               className={`sidebar-channel-link ${
-                activeChannel === channel ? "active" : ""
+                activeChannelId === channel.id ||
+                activeChannel === channel.name
+                  ? "active"
+                  : ""
               }`}
             >
               <HashIcon />
-              <span>{channel}</span>
+              <span>{channel.name}</span>
             </Link>
           ))}
         </nav>
