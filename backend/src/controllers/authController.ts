@@ -75,11 +75,9 @@ export const register = async (
       },
     });
 
-    // DEV ONLY: skip the verification email (set SKIP_EMAIL_VERIFICATION=true in .env)
-    if (
-      process.env.SKIP_EMAIL_VERIFICATION === "true" &&
-      process.env.NODE_ENV !== "production"
-    ) {
+    // Email verification can be switched off (set REQUIRE_EMAIL_VERIFICATION=false).
+    // Accounts are then created already verified and no email is sent.
+    if (process.env.REQUIRE_EMAIL_VERIFICATION === "false") {
       await prisma.user.update({
         where: { id: user.id },
         data: { emailVerified: true },

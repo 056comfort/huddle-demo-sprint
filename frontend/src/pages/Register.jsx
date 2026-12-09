@@ -74,7 +74,7 @@ function Register() {
       setSuccess(
         data.token
           ? 'Account created successfully!'
-          : 'Account created! Check your email to verify it, then log in.'
+          : data.message || 'Account created! You can now log in.'
       )
       setFullName('')
       setEmail('')
