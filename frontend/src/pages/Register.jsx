@@ -2,6 +2,7 @@
 
 import './Register.css'
 import { useState } from 'react'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { endpoints } from '../api/apiConfig'
 import HuddleLogo from '../components/HuddleLogo'
@@ -265,10 +266,7 @@ function Register() {
           <span>OR CONTINUE WITH</span>
         </div>
 
-        <button className="social-button">
-          <span className="social-icon">G</span>
-          Google Account
-        </button>
+         <GoogleSignInButton onError={setError} /> 
 
         <p className="auth-footer">
           Already have an account? <Link to="/login">Login</Link>

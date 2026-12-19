@@ -1,6 +1,7 @@
 // src/pages/Login.jsx
 import './Login.css'
 import { useState } from 'react'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { endpoints } from '../api/apiConfig'
 import HuddleLogo from '../components/HuddleLogo'
@@ -169,13 +170,9 @@ function Login() {
           <span>OR CONTINUE WITH</span>
         </div>
 
-        <button
-          type="button"
-          className="social-button"
-        >
-          <span className="social-icon">G</span>
-          Google Account
-        </button>
+        <GoogleSignInButton onError={setError} />
+
+        
 
         <p className="auth-footer">
           Don't have an account? <Link to="/register">Sign Up</Link>
