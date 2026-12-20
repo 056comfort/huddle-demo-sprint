@@ -56,32 +56,25 @@ The project is a React single-page app talking to a Node/Express REST API backed
 ### System overview
 
 ```mermaid
-flowchart LR
-  subgraph Browser["User's browser"]
-    UI["React + Vite SPA"]
-  end
+flowchart TB
+  BROWSER["User's browser<br/>React + Vite single-page app"]
 
-  subgraph Render["Render (hosting)"]
-    WEB["huddle-web<br/>Static site"]
+  subgraph RENDER["Render (hosting)"]
+    direction LR
+    WEB["huddle-web<br/>static site"]
     API["huddle-api<br/>Express 5 + TypeScript"]
   end
 
-  subgraph Supabase["Supabase"]
-    PG[("PostgreSQL<br/>session pooler")]
-  end
+  DB[("Supabase<br/>PostgreSQL")]
+  GOOGLE["Google Identity<br/>sign-in"]
+  RESEND["Resend<br/>email"]
 
-  subgraph External["External services"]
-    GOOGLE["Google Identity"]
-    RESEND["Resend<br/>transactional email"]
-  end
-
-  WEB -- "delivers JS bundle" --> UI
-  UI -- "REST + JWT (Bearer)" --> API
-  UI -. "Socket.IO" .-> API
-  UI -- "Sign in with Google" --> GOOGLE
+  BROWSER -- "loads app" --> WEB
+  BROWSER -- "REST + JWT, Socket.IO" --> API
+  API -- "Prisma" --> DB
   API -- "verify ID token" --> GOOGLE
-  API -- "Prisma + pg adapter" --> PG
   API -- "verification and reset emails" --> RESEND
+  BROWSER -. "Google sign-in popup" .-> GOOGLE
 ```
 
 ### Backend layers
