@@ -125,11 +125,11 @@ sequenceDiagram
 ### Delivery pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
   DEV["Developer"] -- "push or pull request" --> GH["GitHub"]
   GH --> CI["GitHub Actions"]
-  CI --> FE["Frontend job<br/>lint, build, tests"]
-  CI --> BE["Backend job<br/>Postgres 16 service, prisma db push,<br/>tsc, build, jest"]
+  CI --> FE["Frontend job: lint, build, tests"]
+  CI --> BE["Backend job: Postgres 16, prisma db push, tsc, build, jest"]
   GH -. "manual deploy" .-> RWEB["Render: huddle-web"]
   GH -. "manual deploy" .-> RAPI["Render: huddle-api"]
 ```
