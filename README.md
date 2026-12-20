@@ -55,84 +55,27 @@ The project is a React single-page app talking to a Node/Express REST API backed
 
 ### System overview
 
-```mermaid
-flowchart TB
-  BROWSER["User's browser<br/>React + Vite single-page app"]
-
-  subgraph RENDER["Render (hosting)"]
-    direction LR
-    WEB["huddle-web<br/>static site"]
-    API["huddle-api<br/>Express 5 + TypeScript"]
-  end
-
-  DB[("Supabase<br/>PostgreSQL")]
-  GOOGLE["Google Identity<br/>sign-in"]
-  RESEND["Resend<br/>email"]
-
-  BROWSER -- "loads app" --> WEB
-  BROWSER -- "REST + JWT, Socket.IO" --> API
-  API -- "Prisma" --> DB
-  API -- "verify ID token" --> GOOGLE
-  API -- "verification and reset emails" --> RESEND
-  BROWSER -. "Google sign-in popup" .-> GOOGLE
-```
+<p align="center">
+  <img src="docs/images/architecture.png" alt="System architecture diagram" width="100%">
+</p>
 
 ### Backend layers
 
-```mermaid
-flowchart TB
-  ROUTES["Routes<br/>/api/auth, /workspaces, /api/channels, /api/dms, /api/health"]
-  MW["Middleware<br/>CORS, JWT authentication"]
-  CTRL["Controllers<br/>request validation and business logic"]
-  SVC["Services<br/>email via Resend"]
-  PRISMA["Prisma Client<br/>@prisma/adapter-pg"]
-  DB[("PostgreSQL")]
-
-  ROUTES --> MW --> CTRL
-  CTRL --> SVC
-  CTRL --> PRISMA --> DB
-```
+<p align="center">
+  <img src="docs/images/backend-layers.png" alt="Backend layers diagram" width="100%">
+</p>
 
 ### Authentication flows
 
-```mermaid
-sequenceDiagram
-  actor U as User
-  participant W as huddle-web
-  participant A as huddle-api
-  participant G as Google
-  participant DB as PostgreSQL
-
-  alt Email and password
-    U->>W: Enter email and password
-    W->>A: POST /api/auth/login
-    A->>DB: Find user and compare bcrypt hash
-    A-->>W: JWT (valid 7 days)
-  else Google sign-in
-    U->>G: Choose a Google account
-    G-->>W: ID token (credential)
-    W->>A: POST /api/auth/google
-    A->>G: Verify ID token
-    A->>DB: Find or create user (marked verified)
-    A-->>W: JWT (valid 7 days)
-  end
-
-  W->>W: Store token in localStorage
-  W->>A: GET /api/channels (Authorization: Bearer token)
-  A-->>W: Channels the user can see
-```
+<p align="center">
+  <img src="docs/images/login-flows.png" alt="Sign-in flows diagram" width="100%">
+</p>
 
 ### Delivery pipeline
 
-```mermaid
-flowchart TB
-  DEV["Developer"] -- "push or pull request" --> GH["GitHub"]
-  GH --> CI["GitHub Actions"]
-  CI --> FE["Frontend job: lint, build, tests"]
-  CI --> BE["Backend job: Postgres 16, prisma db push, tsc, build, jest"]
-  GH -. "manual deploy" .-> RWEB["Render: huddle-web"]
-  GH -. "manual deploy" .-> RAPI["Render: huddle-api"]
-```
+<p align="center">
+  <img src="docs/images/delivery-pipeline.png" alt="Delivery pipeline diagram" width="100%">
+</p>
 
 ## Tech stack
 

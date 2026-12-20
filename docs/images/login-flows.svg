@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="830" viewBox="0 0 1600 830">
+<defs>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#D5DDE8"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2F7"/></linearGradient>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="#64748B"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<rect width="100%" height="100%" fill="url(#dots)"/>
+<text x="60" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#0F172A" text-anchor="start" >Sign-in flows</text>
+<text x="60" y="104" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#64748B" text-anchor="start" >Two ways in, one result: a JWT that the app sends with every request</text>
+<rect x="1450" y="48" width="36" height="36" rx="10" fill="#4F46E5" stroke="none" stroke-width="0" />
+<g transform="translate(1458,56) scale(0.8)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></g>
+<text x="1494" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start" >Huddle</text>
+<rect x="40" y="160" width="1520" height="262" rx="22" fill="#EEF2FF99" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="64" y="145" width="175.546875" height="30" rx="15" fill="#fff" stroke="#4F46E5" stroke-width="1.4" />
+<g transform="translate(77,151) scale(0.5)" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="21" height="16" rx="3"/><path d="m3 7 10 7 10-7"/></g>
+<text x="100" y="165" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3730A3" text-anchor="start" >Email and password</text>
+<rect x="62" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="90" cy="235" r="15" fill="#4F46E5"/>
+<text x="90" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<rect x="227.859375" y="223" width="44.140625" height="24" rx="12" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<text x="249.9296875" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#3730A3" text-anchor="middle" >User</text>
+<text x="82" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Enter email and</text>
+<text x="82" y="306.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >password</text>
+<text x="82" y="335.4" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The user fills in the login</text>
+<text x="82" y="354.25" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >form.</text>
+<path d="M289 300 L 311 300" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="314" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="342" cy="235" r="15" fill="#7C3AED"/>
+<text x="342" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<rect x="424.25" y="223" width="99.75" height="24" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="474.125" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle" >Browser to API</text>
+<text x="334" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >POST /api/auth/login</text>
+<text x="334" y="312.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The browser sends the</text>
+<text x="334" y="331.05" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >credentials to the API.</text>
+<path d="M541 300 L 563 300" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="566" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="594" cy="235" r="15" fill="#059669"/>
+<text x="594" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<rect x="659.734375" y="223" width="116.265625" height="24" rx="12" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="717.8671875" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="middle" >API + PostgreSQL</text>
+<text x="586" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Check the account</text>
+<text x="586" y="312.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >Finds the user, compares the</text>
+<text x="586" y="331.05" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >bcrypt hash and checks the</text>
+<text x="586" y="349.9" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >email is verified.</text>
+<path d="M793 300 L 815 300" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="818" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="846" cy="235" r="15" fill="#7C3AED"/>
+<text x="846" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<rect x="991.03125" y="223" width="36.96875" height="24" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="1009.515625" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle" >API</text>
+<text x="838" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >JWT issued</text>
+<text x="838" y="312.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >A signed token valid for 7</text>
+<text x="838" y="331.05" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >days is returned.</text>
+<path d="M1045 300 L 1067 300" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1070" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="1098" cy="235" r="15" fill="#4F46E5"/>
+<text x="1098" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >5</text>
+<rect x="1215.953125" y="223" width="64.046875" height="24" rx="12" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<text x="1247.9765625" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#3730A3" text-anchor="middle" >Browser</text>
+<text x="1090" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Token saved</text>
+<text x="1090" y="312.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The browser stores it in</text>
+<text x="1090" y="331.05" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >localStorage and sends it as a</text>
+<text x="1090" y="349.9" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >Bearer token.</text>
+<path d="M1297 300 L 1319 300" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1322" y="205" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="1350" cy="235" r="15" fill="#4F46E5"/>
+<text x="1350" y="240.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >6</text>
+<rect x="1467.953125" y="223" width="64.046875" height="24" rx="12" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<text x="1499.9765625" y="239" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#3730A3" text-anchor="middle" >Browser</text>
+<text x="1342" y="283.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Open the app</text>
+<text x="1342" y="312.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >Goes to the user&#x27;s channel,</text>
+<text x="1342" y="331.05" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >or to create-workspace for</text>
+<text x="1342" y="349.9" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >new users.</text>
+<rect x="40" y="490" width="1520" height="262" rx="22" fill="#FFE4E699" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="64" y="475" width="170.828125" height="30" rx="15" fill="#fff" stroke="#E11D48" stroke-width="1.4" />
+<g transform="translate(77,481) scale(0.5)" fill="none" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="10"/><path d="M13 13h8"/><path d="M21 13a8 8 0 1 1-2.4-5.7"/></g>
+<text x="100" y="495" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#9F1239" text-anchor="start" >Sign in with Google</text>
+<rect x="62" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="90" cy="565" r="15" fill="#4F46E5"/>
+<text x="90" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<rect x="227.859375" y="553" width="44.140625" height="24" rx="12" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<text x="249.9296875" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#3730A3" text-anchor="middle" >User</text>
+<text x="82" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Click the Google button</text>
+<text x="82" y="642.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The user picks one of the</text>
+<text x="82" y="661.0500000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >allowed Google accounts.</text>
+<path d="M289 630 L 311 630" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="314" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="342" cy="565" r="15" fill="#E11D48"/>
+<text x="342" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<rect x="403.609375" y="553" width="120.390625" height="24" rx="12" fill="#FFE4E6" stroke="none" stroke-width="0" />
+<text x="463.8046875" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9F1239" text-anchor="middle" >Google to Browser</text>
+<text x="334" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Google returns an ID</text>
+<text x="334" y="636.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >token</text>
+<text x="334" y="665.4" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >A signed credential proving</text>
+<text x="334" y="684.25" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >who the user is.</text>
+<path d="M541 630 L 563 630" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="566" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="594" cy="565" r="15" fill="#7C3AED"/>
+<text x="594" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<rect x="676.25" y="553" width="99.75" height="24" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="726.125" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle" >Browser to API</text>
+<text x="586" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >POST /api/auth/google</text>
+<text x="586" y="642.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The browser forwards the</text>
+<text x="586" y="661.0500000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >credential to the API.</text>
+<path d="M793 630 L 815 630" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="818" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="846" cy="565" r="15" fill="#E11D48"/>
+<text x="846" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<rect x="937.90625" y="553" width="90.09375" height="24" rx="12" fill="#FFE4E6" stroke="none" stroke-width="0" />
+<text x="982.953125" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9F1239" text-anchor="middle" >API + Google</text>
+<text x="838" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Verify the token</text>
+<text x="838" y="642.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >The API checks the signature</text>
+<text x="838" y="661.0500000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >and audience with Google.</text>
+<path d="M1045 630 L 1067 630" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1070" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="1098" cy="565" r="15" fill="#059669"/>
+<text x="1098" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >5</text>
+<rect x="1163.734375" y="553" width="116.265625" height="24" rx="12" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="1221.8671875" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="middle" >API + PostgreSQL</text>
+<text x="1090" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >Find or create the user</text>
+<text x="1090" y="642.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >New users are created</text>
+<text x="1090" y="661.0500000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >already verified; no email</text>
+<text x="1090" y="679.9000000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >needed.</text>
+<path d="M1297 630 L 1319 630" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1322" y="535" width="224" height="190" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<circle cx="1350" cy="565" r="15" fill="#7C3AED"/>
+<text x="1350" y="570.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >6</text>
+<rect x="1435.46875" y="553" width="96.53125" height="24" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="1483.734375" y="569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle" >API + Browser</text>
+<text x="1342" y="613.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="start" >JWT issued, app opens</text>
+<text x="1342" y="642.2" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >Same token and redirect as</text>
+<text x="1342" y="661.0500000000001" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start" >the email login.</text>
+<text x="60" y="790" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >While the Google app is in Testing mode, only the Gmail addresses listed as test users can use the Google button. Email sign-up stays open to everyone.</text>
+</svg>
