@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import { endpoints, apiFetch } from "../api/apiConfig.js";
+import HuddleLogo from "../components/HuddleLogo";
 
 import ChannelList from "../components/channels/ChannelList.jsx";
 import MessageInput from "../components/messaging/MessageInput.jsx";
@@ -237,7 +238,30 @@ function ChannelMessagingPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const currentUserName = user?.name || "You";
+  const [me, setMe] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadMe = async () => {
+      try {
+        const res = await apiFetch(endpoints.me);
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        if (!cancelled) setMe(data.user || data);
+      } catch (err) {
+        console.error("Could not load profile", err);
+      }
+    };
+
+    loadMe();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const currentUserName = me?.name || user?.name || "You";
   const currentUserAvatar = currentUserName
     .charAt(0)
     .toUpperCase();
@@ -253,6 +277,30 @@ function ChannelMessagingPage() {
   const [refreshing, setRefreshing] = useState(false);
 
   const messagesEndRef = useRef(null);
+
+  const [workspaceName, setWorkspaceName] = useState("Huddle");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadWorkspace = async () => {
+      try {
+        const res = await apiFetch(endpoints.createWorkspace);
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        const first = (data.workspaces || [])[0];
+        if (first && !cancelled) setWorkspaceName(first.name);
+      } catch (err) {
+        console.error("Could not load workspace", err);
+      }
+    };
+
+    loadWorkspace();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /* ── Resolve channel ── */
 
@@ -576,7 +624,7 @@ function ChannelMessagingPage() {
       <div className="app-shell">
         <aside className="app-sidebar">
           <div className="workspace-header">
-            <div className="workspace-icon">H</div>
+            <HuddleLogo showText={false} size={36} />
 
             <div className="workspace-details">
               <h1>Huddle</h1>
@@ -646,13 +694,11 @@ function ChannelMessagingPage() {
         }`}
       >
         <div className="workspace-header">
-          <div className="workspace-icon">
-            H
-          </div>
+          <HuddleLogo showText={false} size={36} />
 
           <div className="workspace-details">
-            <h1>Huddle Team</h1>
-            <span>Team workspace</span>
+            <h1>{workspaceName}</h1>
+            <span>Workspace</span>
           </div>
         </div>
 

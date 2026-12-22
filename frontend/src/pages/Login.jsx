@@ -1,8 +1,10 @@
 // src/pages/Login.jsx
 import './Login.css'
 import { useState } from 'react'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import { Link, useNavigate } from 'react-router-dom'
 import { endpoints } from '../api/apiConfig'
+import HuddleLogo from '../components/HuddleLogo'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -37,8 +39,25 @@ function Login() {
           localStorage.setItem('token', data.token)
         }
 
-        // After signing in, go directly to Create Channel
-        navigate('/create-workspace')
+        // Returning users go to their first channel; new users set up a workspace
+        let destination = '/create-workspace'
+        try {
+          const headers = { Authorization: `Bearer ${data.token}` }
+          const meRes = await fetch(endpoints.me, { headers })
+          const meData = await meRes.json().catch(() => ({}))
+          const myId = (meData.user || meData).id
+
+          const chRes = await fetch(endpoints.channels, { headers })
+          const chData = await chRes.json().catch(() => ({}))
+          const list = Array.isArray(chData) ? chData : chData.channels || []
+          const mine = list.find((c) =>
+            (c.members || []).some((m) => m.userId === myId)
+          )
+          if (mine) destination = `/channel/${mine.id}`
+        } catch (err) {
+          console.error(err)
+        }
+        navigate(destination)
       } else {
         setError(data.message || data.error || 'Invalid credentials')
       }
@@ -53,6 +72,10 @@ function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
+          <HuddleLogo />
+        </div>
+
         <div className="auth-header">
           <h2>Sign in to Huddle</h2>
           <p>Welcome back! Enter your details below.</p>
@@ -147,13 +170,9 @@ function Login() {
           <span>OR CONTINUE WITH</span>
         </div>
 
-        <button
-          type="button"
-          className="social-button"
-        >
-          <span className="social-icon">G</span>
-          Google Account
-        </button>
+        <GoogleSignInButton onError={setError} />
+
+        
 
         <p className="auth-footer">
           Don't have an account? <Link to="/register">Sign Up</Link>

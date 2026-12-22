@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { endpoints, apiFetch } from "../../api/apiConfig";
+import HuddleLogo from "../HuddleLogo";
 
 function SearchIcon() {
   return (
@@ -78,8 +79,7 @@ function JoinChannel() {
   return (
     <section className="auth-card" style={{ maxWidth: 560, width: "100%" }}>
       <div className="brand">
-        <div className="brand-mark">H</div>
-        <span>Huddle</span>
+        <HuddleLogo />
       </div>
 
       <h1>Browse channels</h1>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+<defs>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#D5DDE8"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2F7"/></linearGradient>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/></filter>
+<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="#64748B"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<rect width="100%" height="100%" fill="url(#dots)"/>
+<text x="60" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#0F172A" text-anchor="start" >Delivery pipeline</text>
+<text x="60" y="104" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#64748B" text-anchor="start" >From a push on GitHub to a running app on Render</text>
+<rect x="1450" y="48" width="36" height="36" rx="10" fill="#4F46E5" stroke="none" stroke-width="0" />
+<g transform="translate(1458,56) scale(0.8)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></g>
+<text x="1494" y="74" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start" >Huddle</text>
+<rect x="40" y="280" width="210" height="120" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="60" y="300" width="46" height="46" rx="12" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<g transform="translate(70.0,310.0)" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="8.5" r="4.5"/><path d="M4 23c0-5 4-8 9-8s9 3 9 8"/></g>
+<text x="122" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >Developer</text>
+<text x="122" y="342.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Pushes a branch</text>
+<text x="122" y="361.575" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >or opens a pull</text>
+<text x="122" y="381.15" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >request</text>
+<rect x="360" y="280" width="230" height="120" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="380" y="300" width="46" height="46" rx="12" fill="#F1F5F9" stroke="none" stroke-width="0" />
+<g transform="translate(390.0,310.0)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="2.6"/><circle cx="7" cy="21" r="2.6"/><circle cx="19" cy="10" r="2.6"/><path d="M7 7.6v10.8M19 12.6c0 4-5 3-11.4 6"/></g>
+<text x="442" y="320" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >GitHub</text>
+<text x="442" y="342.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Repository, pull</text>
+<text x="442" y="361.575" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >requests and</text>
+<text x="442" y="381.15" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Actions</text>
+<rect x="760" y="150" width="430" height="380" rx="22" fill="#EDE9FE99" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="784" y="135" width="170.78125" height="30" rx="15" fill="#fff" stroke="#7C3AED" stroke-width="1.4" />
+<g transform="translate(797,141) scale(0.5)" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="10"/><path d="m11 8.5 6 4.5-6 4.5z"/></g>
+<text x="820" y="155" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#5B21B6" text-anchor="start" >GitHub Actions (CI)</text>
+<rect x="785" y="200" width="380" height="125" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="805" y="220" width="46" height="46" rx="12" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<g transform="translate(815.0,230.0)" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="22" height="18" rx="3"/><path d="M2 9h22"/><circle cx="6" cy="6.6" r=".6"/><circle cx="9" cy="6.6" r=".6"/></g>
+<text x="867" y="248" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >Frontend job</text>
+<rect x="1073.8125" y="216" width="75.1875" height="22" rx="11" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<text x="1111.40625" y="231" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#075985" text-anchor="middle" >PARALLEL</text>
+<rect x="807" y="275" width="86.8125" height="26" rx="13" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<text x="850.40625" y="292.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#075985" text-anchor="middle" >npm install</text>
+<rect x="901.8125" y="275" width="43.984375" height="26" rx="13" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<text x="923.8046875" y="292.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#075985" text-anchor="middle" >Lint</text>
+<rect x="953.796875" y="275" width="51.765625" height="26" rx="13" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<text x="979.6796875" y="292.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#075985" text-anchor="middle" >Build</text>
+<rect x="1013.5625" y="275" width="54.140625" height="26" rx="13" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<text x="1040.6328125" y="292.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#075985" text-anchor="middle" >Tests</text>
+<rect x="785" y="345" width="380" height="160" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="805" y="365" width="46" height="46" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<g transform="translate(815.0,375.0)" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="20" height="8" rx="2.5"/><rect x="3" y="15" width="20" height="8" rx="2.5"/><path d="M7 7h.01M7 19h.01M12 7h7M12 19h7"/></g>
+<text x="867" y="393" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >Backend job</text>
+<rect x="1073.8125" y="361" width="75.1875" height="22" rx="11" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="1111.40625" y="376" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle" >PARALLEL</text>
+<rect x="807" y="420" width="138.5" height="26" rx="13" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="876.25" y="437.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5B21B6" text-anchor="middle" >Postgres 16 service</text>
+<rect x="953.5" y="420" width="114.4375" height="26" rx="13" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="1010.71875" y="437.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5B21B6" text-anchor="middle" >prisma db push</text>
+<rect x="807" y="454" width="96.09375" height="26" rx="13" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="855.046875" y="471.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5B21B6" text-anchor="middle" >tsc --noEmit</text>
+<rect x="911.09375" y="454" width="51.765625" height="26" rx="13" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="936.9765625" y="471.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5B21B6" text-anchor="middle" >Build</text>
+<rect x="970.859375" y="454" width="79.921875" height="26" rx="13" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<text x="1010.8203125" y="471.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#5B21B6" text-anchor="middle" >Jest tests</text>
+<rect x="1290" y="210" width="270" height="290" rx="22" fill="#E0F2FE99" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="7 6" />
+<rect x="1314" y="195" width="155.125" height="30" rx="15" fill="#fff" stroke="#0284C7" stroke-width="1.4" />
+<g transform="translate(1327,201) scale(0.5)" fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20a5 5 0 0 1-.5-9.97A7 7 0 0 1 20 9a5.5 5.5 0 0 1-1 11z"/></g>
+<text x="1350" y="215" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#075985" text-anchor="start" >Render (hosting)</text>
+<rect x="1310" y="255" width="230" height="100" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="1330" y="275" width="46" height="46" rx="12" fill="#E0F2FE" stroke="none" stroke-width="0" />
+<g transform="translate(1340.0,285.0)" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="20" height="16" rx="3"/><path d="M8 24h10M13 20v4"/></g>
+<text x="1392" y="295" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >huddle-web</text>
+<text x="1392" y="317.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Static site</text>
+<rect x="1310" y="375" width="230" height="100" rx="16" fill="#fff" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)" />
+<rect x="1330" y="395" width="46" height="46" rx="12" fill="#EDE9FE" stroke="none" stroke-width="0" />
+<g transform="translate(1340.0,405.0)" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="20" height="8" rx="2.5"/><rect x="3" y="15" width="20" height="8" rx="2.5"/><path d="M7 7h.01M7 19h.01M12 7h7M12 19h7"/></g>
+<text x="1392" y="415" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0F172A" text-anchor="start" >huddle-api</text>
+<text x="1392" y="437.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Web service</text>
+<path d="M252 350 L 356 350" fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="262.3828125" y="308" width="83.234375" height="28" rx="14" fill="#fff" stroke="#4F46E5" stroke-width="1.4" filter="url(#shadow)" />
+<text x="275.3828125" y="326.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3730A3" text-anchor="start" >push / PR</text>
+<path d="M592 340 L 756 340" fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="603.0" y="298" width="142.0" height="28" rx="14" fill="#fff" stroke="#7C3AED" stroke-width="1.4" filter="url(#shadow)" />
+<text x="616.0" y="316.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B21B6" text-anchor="start" >runs on every push</text>
+<path d="M475 402 L 475 600 L 1425 600 L 1425 502" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 7" marker-end="url(#arr)"/>
+<rect x="760.453125" y="586" width="379.09375" height="28" rx="14" fill="#fff" stroke="#0284C7" stroke-width="1.4" filter="url(#shadow)" />
+<text x="773.453125" y="604.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#075985" text-anchor="start" >Manual deploy: click Deploy latest commit on each service</text>
+</svg>

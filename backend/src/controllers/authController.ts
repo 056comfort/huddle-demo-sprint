@@ -5,6 +5,9 @@ import crypto from "crypto";
 import prisma from "../config/prisma";
 import { AuthRequest } from "../middleware/authMiddleware";
 import { sendEmail } from "../services/emailService";
+import { OAuth2Client } from "google-auth-library";
+
+
 
 const RESET_TOKEN_EXPIRY = "1h";
 const VERIFICATION_TOKEN_EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -74,6 +77,19 @@ export const register = async (
         emailVerificationExpires: verificationExpires,
       },
     });
+
+    // Email verification can be switched off (set REQUIRE_EMAIL_VERIFICATION=false).
+    // Accounts are then created already verified and no email is sent.
+    if (process.env.REQUIRE_EMAIL_VERIFICATION === "false") {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: true },
+      });
+
+      return res.status(201).json({
+        message: "Account created. You can log in now.",
+      });
+    }
 
     const verificationLink =
       `${getFrontendUrl()}/verify-email?token=${verificationToken}`;
@@ -545,6 +561,101 @@ export const getMe = async (
 
     return res.status(500).json({
       message: "Failed to get user",
+    
+    });
+  }
+};
+
+// GOOGLE SIGN-IN
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+export const googleLogin = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { credential } = req.body;
+
+    if (!credential) {
+      return res.status(400).json({
+        message: "Missing Google credential",
+      });
+    }
+
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const secret = process.env.JWT_SECRET;
+
+    if (!clientId || !secret) {
+      return res.status(500).json({
+        message: "Google sign-in is not configured",
+      });
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: clientId,
+    });
+
+    const payload = ticket.getPayload();
+
+    if (!payload?.email || !payload.email_verified) {
+      return res.status(401).json({
+        message: "Google account email is not verified",
+      });
+    }
+
+    const email = payload.email.toLowerCase();
+
+    let user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user) {
+      // Google users have no password, so store a random one nobody knows.
+      const randomPassword = await bcrypt.hash(
+        crypto.randomBytes(32).toString("hex"),
+        10
+      );
+
+      user = await prisma.user.create({
+        data: {
+          name: payload.name || email.split("@")[0],
+          email,
+          password: randomPassword,
+          emailVerified: true,
+        },
+      });
+    } else if (!user.emailVerified) {
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: true },
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user.id,
+      },
+      secret,
+      {
+        expiresIn: "7d",
+      }
+    );
+
+    return res.json({
+      message: "Login successful",
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Google login error:", error);
+
+    return res.status(401).json({
+      message: "Google sign-in failed",
     });
   }
 };

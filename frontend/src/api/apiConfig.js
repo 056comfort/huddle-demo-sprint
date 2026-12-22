@@ -6,6 +6,7 @@ export const endpoints = {
   register: `${API_BASE_URL}/api/auth/register`,
   login: `${API_BASE_URL}/api/auth/login`,
   me: `${API_BASE_URL}/api/auth/me`,
+  verifyEmail: `${API_BASE_URL}/api/auth/verify-email`,
   forgotPassword: `${API_BASE_URL}/api/auth/forgot-password`,
   resetPassword: `${API_BASE_URL}/api/auth/reset-password`,
 
